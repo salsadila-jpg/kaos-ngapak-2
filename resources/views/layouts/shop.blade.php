@@ -89,16 +89,17 @@
                     </div>
                 @endauth
 
-                <a href="{{ route('catalog.index') }}">Katalog</a>
+                                <a href="{{ route('catalog.index') }}">Katalog</a>
                 @auth
-                    <a href="{{ route('designs.create') }}">Upload Desain</a>
+                    <a href="{{ route('desain.create') }}">Upload Desain</a>
+                    <a href="{{ route('desain.index') }}">Pengajuan desain saya</a>
                 @endauth
                 {{-- Ganti '#' dengan route pesanan milik Aru --}}
                 <a href="#">Pesanan saya</a>
 
                 @if (auth()->check() && auth()->user()->role === 'admin')
                     <a href="{{ route('admin.products.index') }}">Kelola produk</a>
-                    <a href="{{ route('admin.designs.index') }}">Semua desain</a>
+                    <a href="{{ route('admin.desain.index') }}">Semua desain</a>
                 @endif
 
                 @auth
@@ -124,7 +125,7 @@
                 <svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/></svg>
             </a>
             @auth
-                <a href="{{ route('designs.create') }}" aria-label="Upload Desain">
+                                <a href="{{ route('desain.create') }}" aria-label="Upload Desain">
                     <svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/></svg>
                 </a>
             @else
