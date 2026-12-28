@@ -25,7 +25,7 @@ class KeamananPesananTest extends TestCase
         ]);
 
         $response = $this->actingAs($pengunjung)
-            ->get(route('pesanan.detail', $pesanan->id_pesanan));
+            ->get(route('pesanan.detail', $pesanan->id));
 
         $response->assertNotFound();
     }
@@ -43,7 +43,7 @@ class KeamananPesananTest extends TestCase
         ]);
 
         $response = $this->actingAs($user)
-            ->get(route('pesanan.detail', $pesanan->id_pesanan));
+            ->get(route('pesanan.detail', $pesanan->id));
 
         $response->assertStatus(200);
     }
@@ -75,8 +75,8 @@ class KeamananPesananTest extends TestCase
         $response->assertStatus(200);
 
         $response->assertViewHas('pesanan', function ($pesanan) use ($pesananA, $pesananB) {
-            return $pesanan->contains('id_pesanan', $pesananA->id_pesanan)
-                && !$pesanan->contains('id_pesanan', $pesananB->id_pesanan);
+            return $pesanan->contains('id', $pesananA->id)
+                && !$pesanan->contains('id', $pesananB->id);
         });
     }
 }

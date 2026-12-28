@@ -9,11 +9,11 @@ class DetailPesanan extends Model
 {
     protected $table = 'detail_pesanan';
 
-    protected $primaryKey = 'id_detail_pesanan';
+    protected $primaryKey = 'id';
 
     protected $fillable = [
         'id_pesanan',
-        'id',
+        'product_id',
         'jumlah',
         'subtotal',
     ];
@@ -27,15 +27,15 @@ class DetailPesanan extends Model
         return $this->belongsTo(
             Pesanan::class,
             'id_pesanan',
-            'id_pesanan'
+            'id'
         );
     }
 
     public function produk(): BelongsTo
     {
         return $this->belongsTo(
-            Produk::class,
-            'id',
+            Product::class,
+            'product_id',
             'id'
         );
     }

@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -7,11 +6,7 @@
     <title>Detail Pesanan - Kaos Ngapak</title>
 
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
             font-family: Arial, sans-serif;
@@ -41,15 +36,10 @@
             box-shadow: 0 2px 8px rgba(0,0,0,0.05);
         }
 
-        h2 {
-            margin-bottom: 25px;
-        }
+        h2 { margin-bottom: 25px; }
+        h3 { margin-bottom: 20px; }
 
-        h3 {
-            margin-bottom: 20px;
-        }
-
-        .info {
+        .info, .produk {
             display: flex;
             justify-content: space-between;
             gap: 15px;
@@ -57,32 +47,15 @@
             border-bottom: 1px solid #eee;
         }
 
-        .label {
-            color: #777;
-        }
+        .label, .produk p { color: #777; }
+        .produk p { margin-top: 8px; }
 
-        .produk {
-            display: flex;
-            justify-content: space-between;
-            gap: 15px;
-            padding: 18px 0;
-            border-bottom: 1px solid #eee;
-        }
-
-        .produk:last-child {
-            border-bottom: none;
-        }
-
-        .produk p {
-            margin-top: 8px;
-            color: #777;
-        }
-
-        .harga {
+        .harga, .total span:last-child {
             color: #c62828;
             font-weight: bold;
-            white-space: nowrap;
         }
+
+        .harga { white-space: nowrap; }
 
         .total {
             display: flex;
@@ -90,10 +63,6 @@
             font-size: 20px;
             font-weight: bold;
             margin-top: 20px;
-        }
-
-        .total span:last-child {
-            color: #c62828;
         }
 
         .status {
@@ -116,114 +85,82 @@
         }
 
         @media (max-width: 600px) {
-            .info, .produk {
-                flex-direction: column;
-            }
+            .info, .produk { flex-direction: column; }
         }
     </style>
 </head>
 
 <body>
-
-<header>
-    KAOS NGAPAK
-</header>
+<header>KAOS NGAPAK</header>
 
 <div class="container">
-
     <h2>Detail Pesanan</h2>
 
     <div class="card">
-
         <h3>Informasi Pesanan</h3>
 
         <div class="info">
             <span class="label">ID Pesanan</span>
-            <strong>#{{ $pesanan->id_pesanan }}</strong>
+            <strong>#{{ $pesanan->id }}</strong>
         </div>
 
         <div class="info">
             <span class="label">Tanggal Pesanan</span>
-            <span>
-                {{ $pesanan->tanggal_pesanan->format('d-m-Y H:i') }}
-            </span>
+            <span>{{ $pesanan->tanggal_pesanan->format('d-m-Y H:i') }}</span>
         </div>
 
         <div class="info">
             <span class="label">Status</span>
-            <span class="status">
-                {{ ucfirst($pesanan->status_pesanan) }}
-            </span>
+            <span class="status">{{ ucfirst($pesanan->status_pesanan) }}</span>
         </div>
 
         <div class="info">
             <span class="label">Alamat Pengiriman</span>
             <span>{{ $pesanan->alamat }}</span>
         </div>
-
     </div>
 
     <div class="card">
-
         <h3>Produk Pesanan</h3>
 
-        @foreach ($pesanan->detailPesanan as $detail)
-
+        @forelse ($pesanan->detailPesanan as $detail)
             <div class="produk">
-
                 <div>
                     <strong>
-                        {{ $detail->produk->nama_produk }}
+                        {{ $detail->produk?->name ?? 'Informasi produk pesanan lama tidak tersedia' }}
                     </strong>
 
-                    <p>
-                        Jumlah: {{ $detail->jumlah }}
-                    </p>
+                    <p>Jumlah: {{ $detail->jumlah }}</p>
 
-                    <p>
-                        Harga satuan:
-                        Rp{{ number_format(
-                            $detail->produk->harga,
-                            0,
-                            ',',
-                            '.'
-                        ) }}
-                    </p>
+                    @if ($detail->produk)
+                        <p>
+                            Harga satuan:
+                            Rp{{ number_format($detail->produk->price, 0, ',', '.') }}
+                        </p>
+                    @else
+                        <p>Harga satuan tidak tercatat.</p>
+                    @endif
                 </div>
 
                 <div class="harga">
-                    Rp{{ number_format(
-                        $detail->subtotal,
-                        0,
-                        ',',
-                        '.'
-                    ) }}
+                    Rp{{ number_format($detail->subtotal, 0, ',', '.') }}
                 </div>
-
             </div>
-
-        @endforeach
+        @empty
+            <p>Belum ada detail produk untuk pesanan ini.</p>
+        @endforelse
 
         <div class="total">
             <span>Total Pesanan</span>
-
             <span>
-                Rp{{ number_format(
-                    $pesanan->total_harga,
-                    0,
-                    ',',
-                    '.'
-                ) }}
+                Rp{{ number_format($pesanan->total_harga, 0, ',', '.') }}
             </span>
         </div>
-
     </div>
 
     <a href="{{ route('pesanan.index') }}" class="btn">
         Kembali ke Daftar Pesanan
     </a>
-
 </div>
-
 </body>
 </html>

@@ -12,12 +12,16 @@ use Illuminate\Validation\ValidationException;
 
 class CheckoutController extends Controller
 {
+    /**
+     * Menampilkan halaman checkout.
+     */
     public function index()
     {
         $produkSession = session('checkout_produk', []);
 
         if (empty($produkSession)) {
-            return redirect()->route('checkout.session')
+            return redirect()
+                ->route('checkout.session')
                 ->with('error', 'Belum ada produk yang dipilih.');
         }
 
@@ -43,13 +47,17 @@ class CheckoutController extends Controller
         }
 
         if (empty($checkoutProduk)) {
-            return redirect()->route('checkout.session')
+            return redirect()
+                ->route('checkout.session')
                 ->with('error', 'Produk tidak ditemukan.');
         }
 
         return view('checkout.index', compact('checkoutProduk'));
     }
 
+    /**
+     * Memproses checkout dan membuat pesanan.
+     */
     public function store(Request $request)
     {
         $request->validate([
@@ -59,11 +67,13 @@ class CheckoutController extends Controller
         $produkSession = session('checkout_produk', []);
 
         if (empty($produkSession)) {
-            return redirect()->route('checkout.session')
+            return redirect()
+                ->route('checkout.session')
                 ->with('error', 'Produk checkout kosong.');
         }
 
         $pesanan = DB::transaction(function () use ($request, $produkSession) {
+
             $totalHarga = 0;
             $items = [];
 
@@ -74,7 +84,10 @@ class CheckoutController extends Controller
                     continue;
                 }
 
-                $produk = Product::findOrFail($idProduk);
+                $produk = Product::whereKey($idProduk)
+                    ->lockForUpdate()
+                    ->firstOrFail();
+
                 $jumlah = (int) ($item['jumlah'] ?? 1);
 
                 if ($jumlah < 1) {
@@ -116,7 +129,7 @@ class CheckoutController extends Controller
             foreach ($items as $item) {
                 DetailPesanan::create([
                     'id_pesanan' => $pesanan->id,
-                    'id_produk' => $item['produk']->id,
+                    'product_id' => $item['produk']->id,
                     'jumlah' => $item['jumlah'],
                     'subtotal' => $item['subtotal'],
                 ]);

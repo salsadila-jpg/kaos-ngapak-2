@@ -3,8 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\User;
-use App\Models\Kategori;
-use App\Models\Produk;
+use App\Models\Product;
 use App\Models\Pesanan;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -17,18 +16,13 @@ class CheckoutTest extends TestCase
     {
         $user = User::factory()->create();
 
-        $kategori = Kategori::create([
-            'nama_kategori' => 'Kaos',
-            'deskripsi' => 'Kategori kaos khas Ngapak',
-        ]);
-
-        $produk = Produk::create([
-            'id_kategori' => $kategori->id_kategori,
-            'nama_produk' => 'Kaos Ngapak',
-            'deskripsi' => 'Kaos khas Ngapak',
-            'harga' => 50000,
-            'stok' => 10,
-            'status' => 'tersedia',
+        $produk = Product::create([
+            'name' => 'Kaos Ngapak',
+            'description' => 'Kaos khas Ngapak',
+            'category' => 'konveksi',
+            'price' => 50000,
+            'stock' => 10,
+            'image' => null,
         ]);
 
         $response = $this->actingAs($user)
@@ -46,8 +40,13 @@ class CheckoutTest extends TestCase
 
         $pesanan = Pesanan::first();
 
+        $this->assertNotNull(
+            $pesanan,
+            'Checkout tidak berhasil membuat pesanan.'
+        );
+
         $response->assertRedirect(
-            route('pesanan.detail', $pesanan->id_pesanan)
+            route('pesanan.detail', $pesanan->id)
         );
 
         $this->assertDatabaseHas('pesanan', [
@@ -58,15 +57,15 @@ class CheckoutTest extends TestCase
         ]);
 
         $this->assertDatabaseHas('detail_pesanan', [
-            'id_pesanan' => $pesanan->id_pesanan,
-            'id' => $produk->id,
+            'id_pesanan' => $pesanan->id,
+            'product_id' => $produk->id,
             'jumlah' => 2,
             'subtotal' => 100000,
         ]);
 
-        $this->assertDatabaseHas('produk', [
+        $this->assertDatabaseHas('products', [
             'id' => $produk->id,
-            'stok' => 8,
+            'stock' => 8,
         ]);
 
         $this->assertFalse(

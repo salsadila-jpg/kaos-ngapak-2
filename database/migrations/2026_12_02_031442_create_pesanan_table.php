@@ -8,14 +8,12 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::dropIfExists('pesanan');
-
         Schema::create('pesanan', function (Blueprint $table) {
-            $table->id('id_pesanan');
+            $table->id();
 
             $table->foreignId('id_pengguna')
-                  ->constrained('users')
-                  ->cascadeOnDelete();
+                ->constrained('users')
+                ->cascadeOnDelete();
 
             $table->dateTime('tanggal_pesanan');
             $table->text('alamat');
@@ -24,7 +22,7 @@ return new class extends Migration
                 'menunggu',
                 'diproses',
                 'selesai',
-                'dibatalkan'
+                'dibatalkan',
             ])->default('menunggu');
 
             $table->decimal('total_harga', 12, 2);

@@ -1,4 +1,3 @@
-
 <?php
 
 use Illuminate\Database\Migrations\Migration;
@@ -10,15 +9,16 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('detail_pesanan', function (Blueprint $table) {
-            $table->id('id_detail_pesanan');
+            $table->id();
 
             $table->foreignId('id_pesanan')
-                  ->constrained('pesanan', 'id_pesanan')
-                  ->cascadeOnDelete();
+                ->constrained('pesanan', 'id')
+                ->cascadeOnDelete();
 
-            $table->foreignId('id')
-                  ->constrained('produk', 'id')
-                  ->cascadeOnDelete();
+            $table->foreignId('product_id')
+                ->nullable()
+                ->constrained('products')
+                ->nullOnDelete();
 
             $table->integer('jumlah');
             $table->decimal('subtotal', 12, 2);
