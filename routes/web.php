@@ -1,4 +1,3 @@
-
 <?php
 
 use Illuminate\Support\Facades\Route;
@@ -9,6 +8,8 @@ use App\Http\Controllers\SessionCheckoutController;
 use App\Http\Controllers\CatalogController;
 use App\Http\Controllers\CustomDesignController;
 use App\Http\Controllers\Admin\ProductController;
+use App\Http\Controllers\DesainController;
+use App\Http\Controllers\Admin\DesainController as AdminDesainController;
 
 // Halaman utama
 Route::get('/', [CatalogController::class, 'index'])->name('home');
@@ -40,6 +41,7 @@ Route::get('/dashboard', function () {
     return redirect()->route('catalog.index');
 })->middleware('auth')->name('dashboard');
 
+
 // Fitur pelanggan
 Route::middleware('auth')->group(function () {
 
@@ -67,4 +69,13 @@ Route::middleware('auth')->group(function () {
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::resource('products', ProductController::class)->except(['show']);
     Route::get('/designs', [CustomDesignController::class, 'index'])->name('designs.index');
+});
+
+// Pengajuan desain (Faya)
+Route::middleware('auth')->group(function () {
+    Route::resource('desain', DesainController::class);
+
+    Route::prefix('admin')->name('admin.')->group(function () {
+        Route::resource('desain', AdminDesainController::class)->only(['index', 'show', 'edit', 'update', 'destroy']);
+    });
 });
