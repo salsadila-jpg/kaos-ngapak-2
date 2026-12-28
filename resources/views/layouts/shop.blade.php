@@ -95,7 +95,7 @@
                     <a href="{{ route('desain.index') }}">Pengajuan desain saya</a>
                 @endauth
                 {{-- Ganti '#' dengan route pesanan milik Aru --}}
-                <a href="#">Pesanan saya</a>
+                <a href="{{ route('pesanan.index') }}">Pesanan saya</a>
 
                 @if (auth()->check() && auth()->user()->role === 'admin')
                     <a href="{{ route('admin.products.index') }}">Kelola produk</a>

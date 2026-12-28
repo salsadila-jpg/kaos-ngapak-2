@@ -6,7 +6,7 @@
 <h1>Detail pengajuan desain</h1>
 
 <div class="kartu">
-    <img src="{{ asset('storage/' . $desain->gambar_desain) }}" width="300" style="border-radius: 12px;">
+    <img src="{{ $desain->gambar_desain }}" width="300" style="border-radius: 12px;">
 
     <table style="margin-top: 16px;">
         <tr><th>Nama desain</th><td>{{ $desain->nama_desain }}</td></tr>

@@ -6,7 +6,7 @@
 <h1>Ubah status pengajuan</h1>
 
 <div class="kartu">
-    <img src="{{ asset('storage/' . $desain->gambar_desain) }}" width="160" style="border-radius: 8px;">
+    <img src="{{ $desain->gambar_desain }}" width="160" style="border-radius: 8px;">
     <p><strong>{{ $desain->nama_desain }}</strong> oleh {{ $desain->pengguna->name }}</p>
 
     <form action="{{ route('admin.desain.update', $desain) }}" method="POST">

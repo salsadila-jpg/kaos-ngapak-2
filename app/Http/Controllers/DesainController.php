@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Models\PengajuanDesain;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Storage;
 
 class DesainController extends Controller
 {
@@ -39,13 +38,11 @@ class DesainController extends Controller
             'gambar_desain.max'      => 'Ukuran gambar maksimal 2 MB.',
         ]);
 
-        $path = $request->file('gambar_desain')->store('desain', 'public');
-
         PengajuanDesain::create([
             'id_pengguna'   => Auth::id(),
             'nama_desain'   => $request->nama_desain,
             'deskripsi'     => $request->deskripsi,
-            'gambar_desain' => $path,
+            'gambar_desain' => $this->keBase64($request),
         ]);
 
         return redirect()->route('desain.index')->with('sukses', 'Pengajuan desain berhasil dikirim.');
@@ -86,10 +83,7 @@ class DesainController extends Controller
         $data = $request->only('nama_desain', 'deskripsi');
 
         if ($request->hasFile('gambar_desain')) {
-            if ($desain->gambar_desain) {
-                Storage::disk('public')->delete($desain->gambar_desain);
-            }
-            $data['gambar_desain'] = $request->file('gambar_desain')->store('desain', 'public');
+            $data['gambar_desain'] = $this->keBase64($request);
         }
 
         $desain->update($data);
@@ -101,12 +95,17 @@ class DesainController extends Controller
     {
         $this->cekPemilik($desain);
 
-        if ($desain->gambar_desain) {
-            Storage::disk('public')->delete($desain->gambar_desain);
-        }
         $desain->delete();
 
         return redirect()->route('desain.index')->with('sukses', 'Pengajuan desain berhasil dihapus.');
+    }
+
+    // Ubah gambar jadi teks supaya bisa disimpan di database
+    private function keBase64(Request $request): string
+    {
+        $file = $request->file('gambar_desain');
+
+        return 'data:' . $file->getMimeType() . ';base64,' . base64_encode($file->get());
     }
 
     private function cekPemilik(PengajuanDesain $desain)

@@ -86,7 +86,7 @@
             <nav class="menu-list" id="menuList">
                 <a href="{{ route('catalog.index') }}">Katalog</a>
                 {{-- Ganti '#' dengan route pesanan milik Aru --}}
-                <a href="#">Pesanan saya</a>
+                <a href="{{ route('pesanan.index') }}">Pesanan saya</a>
                 <a href="{{ route('admin.products.index') }}">Kelola produk</a>
             </nav>
         </header>
