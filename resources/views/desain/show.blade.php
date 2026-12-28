@@ -4,7 +4,7 @@
 
 @section('isi')
 @php
-    $nomorWa = '6281234567890'; // ganti dengan nomor WhatsApp toko
+    $nomorWa = '+6285712131914'; // ganti dengan nomor WhatsApp toko
     $pesan = "Halo, saya mau konfirmasi pengajuan desain.\n"
            . "Nama desain: {$desain->nama_desain}\n"
            . "Deskripsi: {$desain->deskripsi}\n"
