@@ -8,6 +8,10 @@ return new class extends Migration
 {
     public function up(): void
     {
+        if (Schema::hasTable('detail_pesanan')) {
+            return;
+        }
+
         Schema::create('detail_pesanan', function (Blueprint $table) {
             $table->id();
 
@@ -15,10 +19,7 @@ return new class extends Migration
                 ->constrained('pesanan', 'id')
                 ->cascadeOnDelete();
 
-            $table->foreignId('product_id')
-                ->nullable()
-                ->constrained('products')
-                ->nullOnDelete();
+            $table->unsignedBigInteger('product_id')->nullable();
 
             $table->integer('jumlah');
             $table->decimal('subtotal', 12, 2);

@@ -35,4 +35,9 @@ return [
         ],
     ],
 
+    'admin_whatsapp' => [
+        'number' => env('ADMIN_WHATSAPP_NUMBER'),
+        'enabled' => env('ADMIN_WHATSAPP_ENABLED', false),
+    ],
+
 ];

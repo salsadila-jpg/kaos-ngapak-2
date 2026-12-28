@@ -10,7 +10,7 @@
 
         body {
             font-family: Arial, sans-serif;
-            background: #f7f7f7;
+            background: #f6f8f6;
             color: #292929;
         }
 
@@ -28,23 +28,33 @@
             padding: 20px;
         }
 
+        h2 {
+            margin-bottom: 25px;
+            color: #1f4d31;
+        }
+
         .card {
             background: white;
             padding: 25px;
-            border-radius: 12px;
+            border-radius: 10px;
             margin-bottom: 25px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
         }
 
-        h2 { margin-bottom: 25px; }
-        h3 { margin-bottom: 20px; }
+        h3 {
+            margin-bottom: 20px;
+            color: #1f7a45;
+            font-size: 18px;
+        }
 
         .info, .produk {
             display: flex;
             justify-content: space-between;
             gap: 15px;
-            padding: 12px 0;
-            border-bottom: 1px solid #eee;
+            padding: 13px 15px;
+            margin-bottom: 10px;
+            background: #f7f8f7;
+            border-radius: 7px;
         }
 
         .label, .produk p { color: #777; }
@@ -60,18 +70,24 @@
         .total {
             display: flex;
             justify-content: space-between;
+            align-items: center;
             font-size: 20px;
             font-weight: bold;
             margin-top: 20px;
+            padding: 16px 15px;
+            background: #eef9f1;
+            border-radius: 7px;
+            color: #1f7a45;
         }
 
         .status {
             display: inline-block;
             background: #fff0f0;
             color: #c62828;
-            padding: 8px 14px;
+            padding: 7px 13px;
             border-radius: 20px;
             font-size: 14px;
+            font-weight: bold;
         }
 
         .btn {
@@ -82,10 +98,96 @@
             text-decoration: none;
             border-radius: 8px;
             margin-top: 10px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .whatsapp-card {
+            width: 100%;
+            margin: 25px 0;
+            padding: 30px 35px 28px;
+            background: #ffffff;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 3px 14px rgba(0,0,0,0.08);
+        }
+
+        .whatsapp-icon {
+            width: 112px;
+            height: 112px;
+            margin: 0 auto 22px;
+            display: block;
+            border-radius: 50%;
+            object-fit: contain;
+            object-position: center;
+        }
+
+        .whatsapp-header {
+            margin-bottom: 10px;
+            color: #292929;
+            font-family: Georgia, serif;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .whatsapp-copy {
+            margin-bottom: 24px;
+            color: #555;
+            font-family: Georgia, serif;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        .whatsapp-actions {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            max-width: 520px;
+            margin: 0 auto;
+        }
+
+        .admin-avatar-wrap {
+            width: 60px;
+            height: 60px;
+            flex: 0 0 60px;
+            border-radius: 50%;
+            overflow: hidden;
+        }
+
+        .admin-avatar {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            object-position: center;
+            transform: scale(1.28);
+        }
+
+        .btn-whatsapp {
+            flex: 1;
+            background: #d71920;
+            margin-top: 0;
+            padding: 14px 18px;
+            border-radius: 9px;
+        }
+
+        .btn-whatsapp-disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+            pointer-events: none;
         }
 
         @media (max-width: 600px) {
+            .container { padding: 15px; }
+            .card { padding: 20px; }
             .info, .produk { flex-direction: column; }
+            .whatsapp-card { padding: 26px 20px 22px; }
+            .whatsapp-icon { width: 96px; height: 96px; font-size: 56px; }
+            .whatsapp-header { font-size: 22px; }
+            .whatsapp-actions { gap: 12px; }
+            .admin-avatar-wrap { width: 54px; height: 54px; flex-basis: 54px; }
+            .btn-whatsapp { padding: 13px 10px; }
+            .total { font-size: 18px; }
         }
     </style>
 </head>
@@ -161,6 +263,40 @@
     <a href="{{ route('pesanan.index') }}" class="btn">
         Kembali ke Daftar Pesanan
     </a>
+
+        <div class="whatsapp-card">
+            <img src="{{ asset('images/whatsapp-admin-icon-transparent.png') }}"
+                 alt="WhatsApp"
+                 class="whatsapp-icon">
+
+            <div class="whatsapp-header">Konfirmasi Pesanan</div>
+
+            <p class="whatsapp-copy">
+                Silakan hubungi Admin via WhatsApp
+            </p>
+
+            <div class="whatsapp-actions">
+                <span class="admin-avatar-wrap">
+                    <img src="{{ asset('images/admin-avatar-transparent.png') }}"
+                         alt="Admin"
+                         class="admin-avatar">
+                </span>
+
+                @if ($whatsappUrl)
+                    <a href="{{ $whatsappUrl }}"
+                       class="btn btn-whatsapp"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Hubungi Admin di sini
+                    </a>
+                @else
+                    <span class="btn btn-whatsapp btn-whatsapp-disabled"
+                          aria-disabled="true">
+                        Hubungi Admin di sini
+                    </span>
+                @endif
+            </div>
+        </div>
 </div>
 </body>
 </html>

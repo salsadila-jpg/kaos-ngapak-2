@@ -13,7 +13,18 @@ return new class extends Migration
                 $table->unsignedBigInteger('product_id')
                     ->nullable()
                     ->after('id_pesanan');
+            });
+        }
 
+        $foreignKeys = Schema::getForeignKeys('detail_pesanan');
+        $alreadyExists = collect($foreignKeys)->contains(function ($key) {
+            return in_array('product_id', $key['columns'], true)
+                && $key['foreign_table'] === 'products'
+                && in_array('id', $key['foreign_columns'], true);
+        });
+
+        if (!$alreadyExists) {
+            Schema::table('detail_pesanan', function (Blueprint $table) {
                 $table->foreign('product_id')
                     ->references('id')
                     ->on('products')
