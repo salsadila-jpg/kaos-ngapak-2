@@ -19,7 +19,7 @@
         </tr>
         @forelse ($daftar as $item)
         <tr>
-            <td><img src="{{ asset('storage/' . $item->gambar_desain) }}" class="gambar-kecil"></td>
+            <td><img src="{{ $item->gambar_desain }}" class="gambar-kecil"></td>
             <td>{{ $item->nama_desain }}</td>
             <td>{{ $item->created_at->format('d/m/Y') }}</td>
             <td><span class="status status-{{ $item->status }}">{{ ucfirst($item->status) }}</span></td>

@@ -13,7 +13,7 @@
     @method('PUT')
 
     <label class="kotak-unggah">
-        <img src="{{ asset('storage/' . $desain->gambar_desain) }}" width="140" style="border-radius: 8px;">
+        <img src="{{ $desain->gambar_desain }}" width="140" style="border-radius: 8px;">
         <p>Ganti gambar (kosongkan jika tidak diganti)</p>
         <span class="pilih-file">Pilih file</span>
         <p class="nama-file" id="nama-file"></p>
