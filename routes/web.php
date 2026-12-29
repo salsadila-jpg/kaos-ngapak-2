@@ -10,6 +10,7 @@ use App\Http\Controllers\CustomDesignController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\DesainController;
 use App\Http\Controllers\Admin\DesainController as AdminDesainController;
+use App\Http\Controllers\Admin\PesananController as AdminPesananController;
 
 // Halaman utama
 Route::get('/', [CatalogController::class, 'index'])->name('home');
@@ -63,19 +64,20 @@ Route::middleware('auth')->group(function () {
     // Daftar dan detail pesanan
     Route::get('/pesanan', [PesananController::class, 'index'])->name('pesanan.index');
     Route::get('/pesanan/{id}', [PesananController::class, 'show'])->name('pesanan.detail');
+
+    // Pengajuan desain (Faya)
+    Route::resource('desain', DesainController::class);
 });
 
 // Admin
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::resource('products', ProductController::class)->except(['show']);
     Route::get('/designs', [CustomDesignController::class, 'index'])->name('designs.index');
-});
 
-// Pengajuan desain (Faya)
-Route::middleware('auth')->group(function () {
-    Route::resource('desain', DesainController::class);
+    // Semua desain
+    Route::resource('desain', AdminDesainController::class)->only(['index', 'show', 'edit', 'update', 'destroy']);
 
-    Route::prefix('admin')->name('admin.')->group(function () {
-        Route::resource('desain', AdminDesainController::class)->only(['index', 'show', 'edit', 'update', 'destroy']);
-    });
+    // Pesanan masuk
+    Route::get('/pesanan', [AdminPesananController::class, 'index'])->name('pesanan.index');
+    Route::patch('/pesanan/{pesanan}', [AdminPesananController::class, 'update'])->name('pesanan.update');
 });

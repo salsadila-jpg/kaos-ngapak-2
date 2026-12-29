@@ -83,34 +83,8 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
             </button>
             <nav class="menu-list" id="menuList">
-                @auth
-                    <div class="menu-user">
-                        {{ auth()->user()->name }} ({{ auth()->user()->role === 'admin' ? 'Admin' : 'Pelanggan' }})
-                    </div>
-                @endauth
-
-                                <a href="{{ route('catalog.index') }}">Katalog</a>
-                @auth
-                    <a href="{{ route('desain.create') }}">Upload Desain</a>
-                    <a href="{{ route('desain.index') }}">Pengajuan desain saya</a>
-                @endauth
-                {{-- Ganti '#' dengan route pesanan milik Aru --}}
-                <a href="{{ route('pesanan.index') }}">Pesanan saya</a>
-
-                @if (auth()->check() && auth()->user()->role === 'admin')
-                    <a href="{{ route('admin.products.index') }}">Kelola produk</a>
-                    <a href="{{ route('admin.desain.index') }}">Semua desain</a>
-                @endif
-
-                @auth
-                    <form method="POST" action="{{ route('logout') }}">
-                        @csrf
-                        <button type="submit" class="menu-logout">Logout</button>
-                    </form>
-                @else
-                    <a href="{{ route('login') }}">Login</a>
-                @endauth
-            </nav>
+@include('partials.menu')
+</nav>
         </header>
 
         @yield('content')

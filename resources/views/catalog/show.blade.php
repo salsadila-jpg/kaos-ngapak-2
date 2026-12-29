@@ -84,11 +84,8 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
             </button>
             <nav class="menu-list" id="menuList">
-                <a href="{{ route('catalog.index') }}">Katalog</a>
-                {{-- Ganti '#' dengan route pesanan milik Aru --}}
-                <a href="{{ route('pesanan.index') }}">Pesanan saya</a>
-                <a href="{{ route('admin.products.index') }}">Kelola produk</a>
-            </nav>
+@include('partials.menu')
+</nav>
         </header>
 
         <a href="{{ route('catalog.index') }}" class="back">&larr; Kembali ke katalog</a>
