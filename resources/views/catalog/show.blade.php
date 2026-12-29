@@ -75,6 +75,7 @@
 
         :focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
     </style>
+<style>.topbar{position:sticky;top:0;z-index:50;background:#fff}</style>
 </head>
 <body>
     <div class="wrap">
